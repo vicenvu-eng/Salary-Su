@@ -1,3 +1,13 @@
+:root {
+  --bg-color: #ffcccc;
+  --btn-color: #dae7ea;
+  --table-header-color: #adebad;
+  --stat-card-bg: #ffcccc;
+  --text-dark: #333;
+  --text-black: #000;
+  --text-white: white;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -6,7 +16,7 @@
 
 body {
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: var(--bg-color);
   min-height: 100vh;
   padding: 20px;
 }
@@ -14,14 +24,17 @@ body {
 .container {
   max-width: 1200px;
   margin: 0 auto;
-  background: white;
+  background: var(--text-white);
   border-radius: 12px;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
   overflow: hidden;
+  min-height: 90vh;
+  display: flex;
+  flex-direction: column;
 }
 
 header {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: var(--table-header-color);
   color: white;
   padding: 30px;
   display: flex;
@@ -39,32 +52,37 @@ header h1 {
 }
 
 .btn {
-  padding: 10px 20px;
+  padding: 12px 24px;
   border: none;
-  border-radius: 6px;
+  border-radius: 8px;
   cursor: pointer;
   font-size: 14px;
   font-weight: 600;
   transition: all 0.3s ease;
+  letter-spacing: 0.3px;
 }
 
 .btn-primary {
-  background: #667eea;
-  color: white;
+  background: var(--bg-color);
+  color: var(--text-black);
+  box-shadow: 0 4px 12px rgba(255, 204, 204, 0.3);
 }
 
 .btn-primary:hover {
-  background: #5568d3;
+  background: #ffb3b3;
   transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(255, 204, 204, 0.4);
 }
 
 .btn-secondary {
-  background: white;
-  color: #667eea;
+  background: var(--bg-color);
+  color: var(--text-black);
 }
 
 .btn-secondary:hover {
-  background: #f0f0f0;
+  background: #ffb3b3;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(255, 204, 204, 0.4);
 }
 
 .tabs {
@@ -87,19 +105,20 @@ header h1 {
 }
 
 .tab-btn.active {
-  color: #667eea;
-  border-bottom-color: #667eea;
-  background: white;
+  color: var(--bg-color);
+  border-bottom-color: var(--bg-color);
+  background: var(--text-white);
 }
 
 .tab-content {
   display: none;
-  padding: 30px;
+  padding: 40px;
+  flex: 1;
+  animation: fadeIn 0.3s ease;
 }
 
 .tab-content.active {
   display: block;
-  animation: fadeIn 0.3s ease;
 }
 
 @keyframes fadeIn {
@@ -119,18 +138,24 @@ header h1 {
 }
 
 .calendar-header button {
-  background: #667eea;
-  color: white;
+  background: var(--table-header-color);
+  color: var(--text-white);
   border: none;
   padding: 10px 20px;
   border-radius: 6px;
   cursor: pointer;
   font-size: 16px;
   font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.calendar-header button:hover {
+  background: #96d896;
+  transform: translateY(-2px);
 }
 
 .calendar-header h2 {
-  color: #333;
+  color: var(--text-dark);
   min-width: 200px;
   text-align: center;
 }
@@ -143,8 +168,8 @@ header h1 {
 }
 
 .calendar th {
-  background: #667eea;
-  color: white;
+  background: var(--table-header-color);
+  color: var(--text-white);
   padding: 12px;
   text-align: center;
   font-weight: 600;
@@ -192,7 +217,7 @@ header h1 {
 
 .day-number {
   font-weight: 600;
-  color: #333;
+  color: var(--text-dark);
   margin-bottom: 5px;
 }
 
@@ -212,6 +237,43 @@ header h1 {
   color: #667eea;
 }
 
+.lesson-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #e8eaf6;
+  padding: 3px 6px;
+  border-radius: 3px;
+  margin-top: 2px;
+  font-size: 11px;
+  color: #667eea;
+  gap: 3px;
+}
+
+.lesson-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0 2px;
+  font-size: 10px;
+  line-height: 1;
+  min-width: auto;
+  opacity: 0.6;
+  transition: opacity 0.2s ease;
+}
+
+.lesson-btn:hover {
+  opacity: 1;
+}
+
+.edit-btn {
+  color: #667eea;
+}
+
+.delete-btn {
+  color: #ff6b6b;
+}
+
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -220,8 +282,8 @@ header h1 {
 }
 
 .stat-card {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
+  background: var(--stat-card-bg);
+  color: var(--text-black);
   padding: 25px;
   border-radius: 10px;
   text-align: center;
@@ -233,6 +295,7 @@ header h1 {
   font-weight: 600;
   opacity: 0.9;
   margin-bottom: 10px;
+  color: var(--text-black);
 }
 
 .stat-value {
@@ -241,9 +304,11 @@ header h1 {
 }
 
 .detail-section h3 {
-  color: #333;
-  margin-bottom: 20px;
+  color: var(--text-dark);
+  margin-bottom: 28px;
   font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
 }
 
 .detail-table,
@@ -257,12 +322,12 @@ header h1 {
 .detail-table th,
 .students-table th,
 .payroll-table th {
-  background: #f5f5f5;
+  background: var(--table-header-color);
   padding: 12px 15px;
   text-align: right;
   font-weight: 600;
-  color: #333;
-  border-bottom: 2px solid #ddd;
+  color: var(--text-white);
+  border-bottom: 2px solid rgba(173, 235, 173, 0.3);
   white-space: nowrap;
   min-width: 120px;
 }
@@ -296,9 +361,10 @@ header h1 {
 }
 
 .payroll-table tfoot tr th {
-  background: #e8eaf6;
-  border-top: 2px solid #667eea;
+  background: var(--table-header-color);
+  border-top: 2px solid var(--table-header-color);
   font-weight: 700;
+  color: white;
 }
 
 .modal {
@@ -320,12 +386,12 @@ header h1 {
 }
 
 .modal-content {
-  background-color: white;
-  padding: 30px;
-  border-radius: 10px;
+  background-color: var(--text-white);
+  padding: 40px;
+  border-radius: 12px;
   max-width: 500px;
   width: 90%;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
   max-height: 90vh;
   overflow-y: auto;
 }
@@ -343,32 +409,68 @@ header h1 {
   color: #000;
 }
 
+.error-message {
+  display: none;
+  background-color: #ffebee;
+  border: 2px solid #ff6b6b;
+  border-radius: 6px;
+  padding: 12px;
+  margin-bottom: 15px;
+  color: #d32f2f;
+  font-weight: 600;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .modal-content h2 {
-  color: #333;
-  margin-bottom: 20px;
-  font-size: 22px;
+  color: var(--text-dark);
+  margin-bottom: 28px;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
 }
 
 .form-group {
-  margin-bottom: 15px;
+  margin-bottom: 22px;
 }
 
 .form-group label {
   display: block;
-  margin-bottom: 8px;
-  color: #333;
+  margin-bottom: 10px;
+  color: var(--text-dark);
   font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.3px;
 }
 
 .form-group input,
 .form-group select,
 .form-group textarea {
   width: 100%;
-  padding: 10px;
-  border: 1px solid #ddd;
-  border-radius: 6px;
+  padding: 12px 14px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
   font-family: inherit;
   font-size: 14px;
+  transition: all 0.3s ease;
+  background-color: #fafafa;
+}
+
+.form-group input:hover,
+.form-group select:hover,
+.form-group textarea:hover {
+  border-color: #d0d0d0;
+  background-color: #f5f5f5;
 }
 
 .form-group input:focus,
@@ -376,26 +478,30 @@ header h1 {
 .form-group textarea:focus {
   outline: none;
   border-color: #667eea;
-  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  background-color: var(--text-white);
+  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
 }
 
 .form-group textarea {
   resize: vertical;
-  min-height: 80px;
+  min-height: 100px;
+  font-family: inherit;
 }
 
 .export-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 20px;
-  padding-bottom: 15px;
-  border-bottom: 1px solid #ddd;
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid #f0f0f0;
 }
 
 .export-header h3 {
-  color: #333;
+  color: var(--text-dark);
   margin: 0;
+  font-size: 16px;
+  font-weight: 700;
 }
 
 .export-header .btn {
@@ -408,7 +514,7 @@ header h1 {
   margin: 0 3px;
   font-size: 12px;
   background: #667eea;
-  color: white;
+  color: var(--text-white);
   border: none;
   border-radius: 4px;
   cursor: pointer;
@@ -442,6 +548,15 @@ header h1 {
   .payroll-table {
     page-break-inside: avoid;
   }
+}
+
+form {
+  margin-bottom: 0;
+}
+
+form .btn {
+  width: 100%;
+  margin-top: 8px;
 }
 
 @media (max-width: 768px) {

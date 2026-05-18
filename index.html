@@ -104,7 +104,8 @@
       <div class="modal-content">
         <span class="close" onclick="closeModal('lesson-modal')">&times;</span>
         <h2>Thêm Bài Dạy</h2>
-        <form onsubmit="saveLesson(event)">
+        <div id="lesson-error" class="error-message"></div>
+        <form onsubmit="saveLesson(event)" novalidate>
           <div class="form-group">
             <label>Ngày dạy:</label>
             <input type="date" id="lesson-date" required />
@@ -124,7 +125,8 @@
       <div class="modal-content">
         <span class="close" onclick="closeModal('student-modal')">&times;</span>
         <h2>Thêm Học Sinh</h2>
-        <form onsubmit="saveStudent(event)">
+        <div id="student-error" class="error-message"></div>
+        <form onsubmit="saveStudent(event)" novalidate>
           <div class="form-group">
             <label>Tên Học Sinh:</label>
             <input type="text" id="student-name" required />
