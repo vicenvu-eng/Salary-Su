@@ -187,15 +187,6 @@ function validateLesson(date, studentId, editingLessonId = null) {
     return "❌ Vui lòng chọn học sinh!";
   }
 
-  // Check if lesson already exists (exclude the current editing lesson)
-  const existingLesson = lessons.find(
-    (l) =>
-      l.date === date && l.studentId === studentId && l.id !== editingLessonId,
-  );
-  if (existingLesson) {
-    return "❌ Bài dạy này đã tồn tại rồi!";
-  }
-
   return null;
 }
 
@@ -216,7 +207,7 @@ function openLessonModal(dateStr) {
   window.editingLessonId = null;
   const form = document.querySelector("#lesson-modal form");
   const submitBtn = form.querySelector("button[type='submit']");
-  submitBtn.textContent = "Lưu Bài Dạy";
+  submitBtn.textContent = "Lưu Học Sinh";
   form.onsubmit = saveLesson;
 
   document.getElementById("lesson-modal").classList.add("show");
@@ -340,7 +331,7 @@ function updateLesson(e) {
   // Reset to add mode
   const form = document.querySelector("#lesson-modal form");
   const submitBtn = form.querySelector("button[type='submit']");
-  submitBtn.textContent = "Lưu Bài Dạy";
+  submitBtn.textContent = "Lưu Học Sinh";
   form.onsubmit = saveLesson;
   window.editingLessonId = null;
 
@@ -372,6 +363,7 @@ function saveStudent(e) {
     id: Date.now().toString(),
     name,
     price: parseFloat(price),
+    createdDate: new Date().toISOString(),
   };
 
   students.push(student);
